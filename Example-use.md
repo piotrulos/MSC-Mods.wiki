@@ -24,7 +24,7 @@ public override void OnLoad()
     if (GameObject.Find("Shop for mods") != null)
     {
         productGameObject.SetActive(false); //Set this product to not active
-        //Shop for mods is installed
+        //Shop for mods is installed get ModsShop.ShopItem component now (to variable called shop)
         ModsShop.ShopItem shop;
         shop = GameObject.Find("Shop for mods").GetComponent<ModsShop.ShopItem>();
         //Create product
