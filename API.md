@@ -2,4 +2,16 @@
 Can be **Teimo** or **Fleetari**  
 ### ModsShop.TeimoSpawnLocation
 Can be: **desk** (for small items), **floor** (for medium items), **outsideRamp** (for large items)   
-
+### ModsShop.ProductDetails
+```cs
+public Sprite productIcon; //Product icon in catalog (default null)
+public string productName; //Product name in catalog
+public string productCategory; //Product category in catalog (not implemented yet)
+public float productPrice; //Product price in catalog
+public bool multiplePurchases; //Can this item be pruchased more than once (default true)
+```
+### ModsShop.PurchaseInfo
+```cs
+public GameObject gameObject; //purchased object
+public int qty; //how much someone purchased
+```
