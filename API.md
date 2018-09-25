@@ -15,3 +15,7 @@ public bool multiplePurchases; //Can this item be pruchased more than once (defa
 public GameObject gameObject; //purchased object
 public int qty; //how much someone purchased
 ```
+### Add
+```cs
+Add(Mod mod, ProductDetails product, ShopType shopType, Action<PurchaseInfo> action, GameObject go)
+```
