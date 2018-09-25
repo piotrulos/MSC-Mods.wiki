@@ -15,7 +15,7 @@ public override void OnLoad()
 ```
 ## How to Add item to catalog
 Remember to add **ModsShop.dll** as a reference  
-**Warning:** **DO NOT** use `using ModsShop;` on top of your file, because when Shop Catalog is not installed your mod will just fail to load (because of missing dll).
+**Warning:** **DO NOT** use `using ModsShop;` on top of your file, because when Shop Catalog is not installed your mod will just fail to load (because of missing dll).   
 ```cs
 GameObject productGameObject; //Your product GameObject
 public override void OnLoad()
@@ -44,5 +44,19 @@ public override void OnLoad()
 public void FunctionToExectute(ModsShop.PurchaseInfo item)
 {
     //What to do after purchashe
+}
+```
+
+## How to handle purchase
+This example uses product added in above code   
+```cs
+public void FunctionToExectute(ModsShop.PurchaseInfo item)
+{
+    //transform your product to one of spawn Loacations
+    item.gameObject.transform.position = ModsShop.TeimoSpawnLocation.desk;
+    //Set object to active
+    item.gameObject.SetActive(true);
+    //IF item can be purchased more than once, you can instantiate that object.
+    //to read how much someone purchased use item.qty;
 }
 ```
