@@ -1,6 +1,6 @@
 ## How to check if shop catalog is installed
 ```cs
-void OnLoad()
+public override void OnLoad()
 {
 //(...)
     if (GameObject.Find("Shop for mods") != null)
@@ -18,7 +18,7 @@ Remember to add **ModsShop.dll** as a reference
 **Warning:** **DO NOT** use `using ModsShop;` on top of your file, because when Shop Catalog is not installed your mod will just fail to load (because of missing dll).
 ```cs
 GameObject productGameObject; //Your product GameObject
-void OnLoad()
+public override void OnLoad()
 {
 //(...)
     if (GameObject.Find("Shop for mods") != null)
