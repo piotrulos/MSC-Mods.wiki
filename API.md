@@ -1,9 +1,11 @@
 Temporary simplified API.
 
 ### ModsShop.ShopType
-Can be **Teimo** or **Fleetari**  (only Teimo available in 0.9 beta)
+Can be **Teimo** or **Fleetari** 
 ### ModsShop.TeimoSpawnLocation
 Can be: **desk** (for small items), **floor** (for medium items), **outsideRamp** (for large items)   
+### ModsShop.FleetariSpawnLocation
+Can be: **desk** (for small items), **floor** (for medium items), **outside** (for large items)   
 ### ModsShop.ProductDetails
 ```cs
 public Sprite productIcon; //Product icon in catalog (default null)
