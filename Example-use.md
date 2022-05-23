@@ -1,0 +1,1 @@
+For old (shop catalog) version please go to [[Example use (old catalog version)]]
