@@ -57,7 +57,7 @@ displayObject prefab should **only** contain **BoxCollider set as trigger** on r
 
 ### Example Code
 Make sure you read how it works before you copy/paste code like a monkey.    
-```
+```cs
 void Mod_OnLoad()
 {
     //Load your assets first and save file
@@ -87,5 +87,17 @@ void Mod_OnLoad()
         shop.AddDisplayItem(myItem, myProduct_display, ModsShop.SpawnMethod.Instantiate, Vector3.zero);
     }
 
+}
+
+void AfterPurchased(ModsShop.Checkout item)
+{
+    //Here you can do something after your item was purchased 
+    //You can use same function for multiple items. (you can filter them by itemID)
+
+    GameObject boughtItem = item.gameObject; //item.gameObject retrns spawned item
+
+    //Stuff useful for SpawnMethod.Custom (item.gameObject is null when Custom)
+    string boughtItemID = item.itemID; //item.itemID - returns your itemID of purchased item
+    Vector3 prefferedSpawn = item.spawnLocation; //item.spawnLocation - recommended spawn point for custom items
 }
 ```
