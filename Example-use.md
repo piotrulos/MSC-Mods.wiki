@@ -4,6 +4,10 @@ For old (shop catalog) version please go to [[Example use (old catalog version)]
 * 
 
 ## How to create product and display item
+Accessing below functions are through instance of Shop class
+```cs
+Shop shop = ModsShop.GetShopReference();
+```
 ### Create Shop Item
 ```cs
 CreateShopItem(Mod mod, string itemID, string itemName, float itemPrice, bool multiplePurchases, Action<Checkout> purchashedAction, GameObject itemObject, SpawnMethod spawnMehod)
@@ -25,6 +29,8 @@ This fuction creates shop item
 
 #### More info
 **CreateShopItem()** returns a **ItemDetails** that is required for **AddDisplayItem()**
+if **multiplePurchases** is set to **false**, don't create item again that was already purchased, so make sure to load your save first to check if products have been purchased.    
+**ModsShop doesn't save anything** - saving is up to you.
 
 ### Add Display Item
 ```cs
@@ -47,5 +53,37 @@ This function creates a display item that is automatically put on shelf.
 **displayObject** can be anything to show your item on shelf, this object doesn't require anything special. Make sure it has no logic or physics attached.    
 displayObject prefab should **only** contain **BoxCollider set as trigger** on root GameObject. Do not attach Rigidbody or custom MonoBehaviours to it, it's only for display and should be as performance friendly as possible.
 
+### Example Code
+Make sure you read how it works before you copy/paste code like a monkey.    
+```
+void Mod_OnLoad()
+{
+    //Load your assets first and save file
 
-  
+    //(...)
+
+    //Simplified code example
+            
+    //myProduct - spawnable final product (after it's purchased)
+    GameObject myProduct = ab.LoadAsset<GameObject>("product.prefab");
+
+    //myProduct_display - simplified display version of product (only mesh and box trigger, no logic and physics)
+    GameObject myProduct_display = ab.LoadAsset<GameObject>("product_d.prefab");
+
+    //Check if mod is installed
+    if (ModLoader.IsModPresent("ModsShop"))
+    {
+        //if shop is optional mod, best way is to not use global namespace "using ModsShop;"
+                
+        //Get Shop reference
+        ModsShop.Shop shop = ModsShop.ModsShop.GetShopReference();
+
+        //Create your item (as explained before)
+        ModsShop.ItemDetails myItem = shop.CreateShopItem(this, "myProduct1", "This is test item", 500f, false, AfterPurchased, myProduct, ModsShop.SpawnMethod.Instantiate);
+
+        //Add display item (that will be displayed on shelf
+        shop.AddDisplayItem(myItem, myProduct_display, ModsShop.SpawnMethod.Instantiate, Vector3.zero);
+    }
+
+}
+```
