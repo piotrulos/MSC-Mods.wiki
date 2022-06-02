@@ -1,8 +1,10 @@
 For old (shop catalog) version please go to [[Example use (old catalog version)]]
 
 # ModsShop
-* 
-
+* [[Creating product and display item|Example-use#how-to-create-product-and-display-item]]
+  * [[Create shop item|Example-use#create-shop-item]]
+  * [[Add display item|Example-use#add-display-item]]
+  * [[Example code|Example-use#example-code]]
 ## How to create product and display item
 Accessing below functions are through instance of Shop class
 ```cs
