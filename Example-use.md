@@ -109,6 +109,8 @@ Custom Shelf is a place where you can add multiple items, or bigger items that d
 To create custom shelf you need to download template first, it's unity project that has prepared shelf prefab for you.
 All below example is based on that template    
 
+### How to create prefab
+
 Open above template and open scene named **Custom Shelf** it should look like this:     
 
 ![obraz](https://user-images.githubusercontent.com/4009096/171843299-9f6f6802-df5a-4aa8-af4e-5b2b6c25f6ea.png)    
@@ -127,4 +129,34 @@ Then add to each product a **Product On Shelf** component and fill it's values:
 
 Drag **PlaceArea** into assets to create prefab from it, and add it to assetbundle like usual (you can rename that prefab)     
 ![obraz](https://user-images.githubusercontent.com/4009096/171845123-7751c7f9-e306-4bbf-9257-9d59318b9ee3.png)
-![obraz](https://user-images.githubusercontent.com/4009096/171845235-063cc810-f69e-4771-bd41-49bfbd3f51a9.png)
+![obraz](https://user-images.githubusercontent.com/4009096/171845235-063cc810-f69e-4771-bd41-49bfbd3f51a9.png)          
+
+### Add shelf to shop
+
+
+### Code example
+```cs
+if (ModLoader.IsModPresent("ModsShop"))
+{
+                
+    //Get Shop reference
+    ModsShop.Shop shop = ModsShop.ModsShop.GetShopReference();
+
+    //Simplified example
+
+    //Create your items first (as explained before)
+    shop.CreateShopItem(this, "testProduct1", "This is test item 1", 500f, true, AfterPurchased, myProduct, ModsShop.SpawnMethod.Instantiate);
+    shop.CreateShopItem(this, "testProduct2", "This is test item 2", 500f, true, AfterPurchased, myProduct, ModsShop.SpawnMethod.Instantiate);
+   
+    if (!test2alreadyBought)
+    {
+        shop.CreateShopItem(this, "testProduct3", "This is test item 3", 500f, false, AfterPurchased, myProduct2, ModsShop.SpawnMethod.Instantiate);
+        shop.CreateShopItem(this, "testProduct4", "This is test item 4", 500f, false, AfterPurchased, myProduct2, ModsShop.SpawnMethod.Instantiate);
+    }
+    //Load your shelf prefab from assetbundle
+    GameObject shelf = ab.LoadAsset<GameObject>("MyCarParts.prefab");
+
+    //Add shelf to prefab
+    shop.AddCustomShelf(shelf);
+}
+```
