@@ -109,17 +109,22 @@ Custom Shelf is a place where you can add multiple items, or bigger items that d
 To create custom shelf you need to download template first, it's unity project that has prepared shelf prefab for you.
 All below example is based on that template    
 
-Open above template and open scene named **Custom Shelf** it should look like this:
+Open above template and open scene named **Custom Shelf** it should look like this:     
+
 ![obraz](https://user-images.githubusercontent.com/4009096/171843299-9f6f6802-df5a-4aa8-af4e-5b2b6c25f6ea.png)    
 
-Place your products on shelf, your products should be a child item of **PlaceArea** GameObject, like this:
+Place your products on shelf, your products should be a child item of **PlaceArea** GameObject, like this:     
 
 ![obraz](https://user-images.githubusercontent.com/4009096/171843794-2e1162e6-17e8-49ef-9b07-14092a804a7d.png)   
 
-All your products need to have a trigger (any shape).
-Then add to each product a **Product On Shelf** component and fill it's values:
-**Mod ID** - your mod ID (Case sensitive)    
-**Item ID** - itemID of product created using **CreateShopItem()** (Sase sensitive)
-**Ignore Item not found** - It's a checkbox that should be checked if your item is single-purchase only, so if product is purchased and next time you load mod it doesn't throw error when you don't use **CreateShopItem()** for that id.
+All your products need to have a trigger (any shape).     
+Then add to each product a **Product On Shelf** component and fill it's values:     
+**Mod ID** - your mod ID (Case sensitive)      
+**Item ID** - itemID of product created using **CreateShopItem()** (Sase sensitive)        
+**Ignore Item not found** - It's a checkbox that should be checked if your item is single-purchase only, so if product is purchased and next time you load mod it doesn't throw error when you don't use **CreateShopItem()** for that id.        
 
 ![obraz](https://user-images.githubusercontent.com/4009096/171844796-03e2ad5d-05cb-4e7c-8b8b-6b72508fa743.png)
+
+Drag **PlaceArea** into assets to create prefab from it, and add it to assetbundle like usual (you can rename that prefab)     
+![obraz](https://user-images.githubusercontent.com/4009096/171845123-7751c7f9-e306-4bbf-9257-9d59318b9ee3.png)
+![obraz](https://user-images.githubusercontent.com/4009096/171845235-063cc810-f69e-4771-bd41-49bfbd3f51a9.png)
