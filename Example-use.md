@@ -132,7 +132,11 @@ Drag **PlaceArea** into assets to create prefab from it, and add it to assetbund
 ![obraz](https://user-images.githubusercontent.com/4009096/171845235-063cc810-f69e-4771-bd41-49bfbd3f51a9.png)          
 
 ### Add shelf to shop
+```cs
+AddCustomShelf(GameObject customShelfPrefab)
+```
 
+Adding custom shelf in code is simple, Crete all items that are in the shelf first, and then use **AddCustomShelf()** to add custom shelf prefab (**do not** instantiate the prefab)
 
 ### Code example
 ```cs
