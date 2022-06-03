@@ -5,6 +5,11 @@ For old (shop catalog) version please go to [[Example use (old catalog version)]
   * [[Create shop item|Example-use#create-shop-item]]
   * [[Add display item|Example-use#add-display-item]]
   * [[Example code|Example-use#example-code]]
+* [[Creating custom shelf|Example-use#how-to-create-and-add-custom-shelf]]
+  * [[How to create shelf prefab|Example-use#how-to-create-prefab]]
+  * [[Add shelf to shop|Example-use#add-shelf-to-shop]]
+  * [[Example code|Example-use#code-example]]
+
 ## How to create product and display item
 Accessing below functions are through instance of Shop class
 ```cs
