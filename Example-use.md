@@ -101,3 +101,16 @@ void AfterPurchased(ModsShop.Checkout item)
     Vector3 prefferedSpawn = item.spawnLocation; //item.spawnLocation - recommended spawn point for custom items
 }
 ```
+
+## How to create and add custom shelf
+
+To create custom shelf you need to download template first, it's unity project that has prepared shelf prefab for you.
+All below example is based on that template    
+
+Open above template and open scene named **Custom Shelf** it should look like this:
+![obraz](https://user-images.githubusercontent.com/4009096/171843299-9f6f6802-df5a-4aa8-af4e-5b2b6c25f6ea.png)    
+
+Place your products on shelf, your products should be a child item of **PlaceArea** GameObject, like this:
+
+![obraz](https://user-images.githubusercontent.com/4009096/171843794-2e1162e6-17e8-49ef-9b07-14092a804a7d.png)
+
