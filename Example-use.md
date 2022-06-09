@@ -112,7 +112,9 @@ void AfterPurchased(ModsShop.Checkout item)
 Custom Shelf is a place where you can add multiple items, or bigger items that doesn't fit in auto-populated shelf. You can add items any way you want, but please **don't use custom shelf to add single small object**, number of custom shelfs is limited.
 
 To create custom shelf you need to download template first, it's unity project that has prepared shelf prefab for you.
-All below example is based on that template    
+All below example is based on that template   
+
+[Download latest template from releases tab](https://github.com/piotrulos/MSC-Mods/releases/) 
 
 ### How to create prefab
 
