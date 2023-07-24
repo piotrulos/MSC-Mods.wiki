@@ -80,18 +80,24 @@ void Mod_OnLoad()
     //Check if mod is installed
     if (ModLoader.IsModPresent("ModsShop"))
     {
-        //if shop is optional mod, best way is to not use global namespace "using ModsShop;"
-                
-        //Get Shop reference
-        ModsShop.Shop shop = ModsShop.ModsShop.GetShopReference();
-
-        //Create your item (as explained before)
-        ModsShop.ItemDetails myItem = shop.CreateShopItem(this, "myProduct1", "This is test item", 500f, false, AfterPurchased, myProduct, ModsShop.SpawnMethod.Instantiate);
-
-        //Add display item (that will be displayed on shelf
-        shop.AddDisplayItem(myItem, myProduct_display, ModsShop.SpawnMethod.Instantiate, Vector3.zero);
+        //if shop is optional mod, use separate function to load it's stuff.
+        LoadShopStuff();
     }
 
+}
+
+void LoadShopStuff()
+{
+    //if shop is optional mod, best way is to not use global namespace "using ModsShop;"
+              
+    //Get Shop reference
+    ModsShop.Shop shop = ModsShop.ModsShop.GetShopReference();
+
+    //Create your item (as explained before)
+    ModsShop.ItemDetails myItem = shop.CreateShopItem(this, "myProduct1", "This is test item", 500f, false, AfterPurchased, myProduct, ModsShop.SpawnMethod.Instantiate);
+
+    //Add display item (that will be displayed on shelf
+    shop.AddDisplayItem(myItem, myProduct_display, ModsShop.SpawnMethod.Instantiate, Vector3.zero);
 }
 
 void AfterPurchased(ModsShop.Checkout item)
@@ -148,7 +154,7 @@ Adding custom shelf in code is simple, Crete all items that are in the shelf fir
 
 ### Code example
 ```cs
-if (ModLoader.IsModPresent("ModsShop"))
+void LoadShopStuff()
 {
                 
     //Get Shop reference
