@@ -122,14 +122,14 @@ void AfterPurchased(ModsShop.Checkout item)
 
 Custom Shelf is a place where you can add multiple items, or bigger items that doesn't fit in auto-populated shelf. You can add items any way you want, but please **don't use custom shelf to add single small object**, number of custom shelfs is limited.
 
-To create custom shelf you need to download template first, it's unity project that has prepared shelf prefab for you.
-All below example is based on that template   
+To create custom shelf you need to download template ufirst, it's unity package project that has prepared shelf prefab and example scene for you.
+All below example is based on that template (you can import it to your current assetbundle project)   
 
-[Download latest template from releases tab](https://github.com/piotrulos/MSC-Mods/releases/) 
+[Download latest unity package from releases tab](https://github.com/piotrulos/MSC-Mods/releases/) 
 
 ### How to create prefab
 
-Open above template and open scene named **Custom Shelf** it should look like this:     
+Open above template and open scene named **Custom Shelf Example** it should look like this:     
 
 ![obraz](https://user-images.githubusercontent.com/4009096/171843299-9f6f6802-df5a-4aa8-af4e-5b2b6c25f6ea.png)    
 
@@ -146,9 +146,11 @@ and fill it's values:
 
 ![obraz](https://user-images.githubusercontent.com/4009096/171844796-03e2ad5d-05cb-4e7c-8b8b-6b72508fa743.png)
 
-Drag **PlaceArea** into assets to create prefab from it, and add it to assetbundle like usual (you can rename that prefab)     
+Drag **PlaceArea** into assets to create prefab from it (AND GRAB ONLY **PlaceArea** as a prefab with all your child objects), and add it to assetbundle like usual (you can rename that prefab)     
 ![obraz](https://user-images.githubusercontent.com/4009096/171845123-7751c7f9-e306-4bbf-9257-9d59318b9ee3.png)
-![obraz](https://user-images.githubusercontent.com/4009096/171845235-063cc810-f69e-4771-bd41-49bfbd3f51a9.png)          
+![obraz](https://user-images.githubusercontent.com/4009096/171845235-063cc810-f69e-4771-bd41-49bfbd3f51a9.png)       
+
+You can now add your **PlaceArea** renamed prefab to your assetbundle      
 
 ### Add shelf to shop
 ```cs
