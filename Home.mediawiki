@@ -1,3 +1,2 @@
 Shop Catalog mod:
-* [[Example use]]  
-* [[API]]
+* [[Example use|Mods Shop documentation]]  
