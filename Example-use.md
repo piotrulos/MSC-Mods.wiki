@@ -1,4 +1,4 @@
-For old (shop catalog) version please go to [[Example use (old catalog version)]]
+This is documentantion for [Mods Shop](https://www.nexusmods.com/mysummercar/mods/149)
 
 # ModsShop
 * [[Creating product and display item|Example-use#how-to-create-product-and-display-item]]
@@ -17,7 +17,8 @@ Shop shop = ModsShop.GetShopReference();
 ```
 ### Create Shop Item
 ```cs
-CreateShopItem(Mod mod, string itemID, string itemName, float itemPrice, bool multiplePurchases, Action<Checkout> purchashedAction, GameObject itemObject, SpawnMethod spawnMehod)
+CreateShopItem(Mod mod, string itemID, string itemName, float itemPrice, bool multiplePurchases, Action<Checkout> purchashedAction, GameObject itemObject, SpawnMethod spawnMehod)    
+CreateShopItem(Mod mod, string itemID, string itemName, float itemPrice, bool multiplePurchases, Action<Checkout> purchashedAction, GameObject itemObject, SpawnMethod spawnMehod, bool excludeFromShoppingBag)
 ```
 This fuction creates shop item
 * **mod** - your mod instance  
@@ -27,17 +28,20 @@ This fuction creates shop item
 * **multiplePurchases** - can this item be bought more than once? (true/false)  
 * **purchashedAction** - function that is executed after someone bought this item   
 * **itemObject** - actual functional object to spawn after this item is bought   
-* **spawnMehod** - how shop should spawn this item.   
+* **spawnMehod** - how shop should spawn this item.    
+* **excludeFromShoppingBag** - Exclude this item from being added to the shopping bag
 
 #### SpawnMethod options for CreateShopItem
 * **SpawnMethod.Instantiate** - whatever was put in **itemObject** will get Instantiated, so chosing this method you can just provide raw prefab as **itemObject**    
 * **SpawnMethod.SetActive** - whatever was put in **itemObject** will be just "spawned" using "gameObject.SetActive(true)", only available if **multiplePurchases** is set to **false**   
-* **SpawnMethod.Custom** - custom is total freedom, **itemObject** is ignored (you can set it to null) and do whatever you want in **purchashedAction** you can spawn something big outside shop, or just do a service, creativity is your limit.
+* **SpawnMethod.Custom** - custom is total freedom, **itemObject** is ignored (you can set it to null) and do whatever you want in **purchashedAction** you can spawn something big outside shop, or just do a service, creativity is your limit. (This spawn method automatically ignores Shopping bags)
 
 #### More info
 **CreateShopItem()** returns a **ItemDetails** that is required for **AddDisplayItem()**
 if **multiplePurchases** is set to **false**, don't create item again that was already purchased, so make sure to load your save first to check if products have been purchased.    
-**ModsShop doesn't save anything** - saving is up to you.
+**ModsShop doesn't save anything** - saving is up to you.    
+
+**SpawnMethod.Instantiate** and **SpawnMethod.SetActive** items will be packaged in shopping bag (if someone bought at least 3 items not excluded from shopping bag), any items excluded from shopping bag will spawn by default on cashiers desk.
 
 ### Add Display Item
 ```cs
@@ -103,13 +107,14 @@ void LoadShopStuff()
 void AfterPurchased(ModsShop.Checkout item)
 {
     //Here you can do something after your item was purchased 
-    //You can use same function for multiple items. (you can filter them by itemID)
+    //You can use same function for multiple items. (you can filter them by item.itemID)
 
     GameObject boughtItem = item.gameObject; //item.gameObject retrns spawned item
 
-    //Stuff useful for SpawnMethod.Custom (item.gameObject is null when Custom)
+    //Stuff useful for SpawnMethod.Custom 
     string boughtItemID = item.itemID; //item.itemID - returns your itemID of purchased item
-    Vector3 prefferedSpawn = item.spawnLocation; //item.spawnLocation - recommended spawn point for custom items
+    //item.spawnLocation - recommended spawn point for SpawnMethod.Custom (optional)
+    Vector3 prefferedSpawn = item.spawnLocation; 
 }
 ```
 
