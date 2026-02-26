@@ -137,7 +137,8 @@ Place your products on shelf, your products should be a child item of **PlaceAre
 
 ![obraz](https://user-images.githubusercontent.com/4009096/171843794-2e1162e6-17e8-49ef-9b07-14092a804a7d.png)   
 
-All your products need to have a trigger (any shape).     
+All your products need to have a trigger (any shape).    
+Signle shelf is considered single slot, do not go outside the area of single slot.       
 Then add to each product a **Product On Shelf** component (by clicking add component and typing **product on shelf**, if nothing shows make sure you installed tempalte package)     
 and fill it's values:     
 **Mod ID** - your mod ID (Case sensitive)      
